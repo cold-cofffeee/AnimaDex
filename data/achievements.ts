@@ -1,0 +1,85 @@
+import type { Achievement } from '../types';
+import { Mountain, Bird, Waves, Turtle, Sprout, Crown } from 'lucide-react';
+
+export const achievements: Achievement[] = [
+    // Collection Milestones
+    {
+        id: 'collect-1',
+        title: 'First Step',
+        description: 'Collect your first animal.',
+        metric: 'totalCollected',
+        goal: 1,
+        reward: 25,
+        Icon: Sprout,
+    },
+    {
+        id: 'collect-10',
+        title: 'Novice Collector',
+        description: 'Collect 10 different animals.',
+        metric: 'totalCollected',
+        goal: 10,
+        reward: 100,
+        Icon: Sprout,
+    },
+    {
+        id: 'collect-25',
+        title: 'Adept Collector',
+        description: 'Collect 25 different animals.',
+        metric: 'totalCollected',
+        goal: 25,
+        reward: 250,
+        Icon: Sprout,
+    },
+    // Rarity Milestones
+    {
+        id: 'find-legendary',
+        title: 'Legend Hunter',
+        description: 'Find a Legendary animal.',
+        metric: 'rarity',
+        target: 'Legendary',
+        goal: 1,
+        reward: 500,
+        Icon: Crown,
+    },
+    // Type Milestones
+    {
+        id: 'collect-5-land',
+        title: 'Landlubber',
+        description: 'Collect 5 Land-type animals.',
+        metric: 'type',
+        target: 'Land',
+        goal: 5,
+        reward: 75,
+        Icon: Mountain,
+    },
+    {
+        id: 'collect-5-air',
+        title: 'Aviator',
+        description: 'Collect 5 Air-type animals.',
+        metric: 'type',
+        target: 'Air',
+        goal: 5,
+        reward: 75,
+        Icon: Bird,
+    },
+    {
+        id: 'collect-5-water',
+        title: 'Aquanaut',
+        description: 'Collect 5 Water-type animals.',
+        metric: 'type',
+        target: 'Water',
+        goal: 5,
+        reward: 75,
+        Icon: Waves,
+    },
+    {
+        id: 'collect-5-amphibious',
+        title: 'Bi-Terrain Expert',
+        description: 'Collect 5 Amphibious animals.',
+        metric: 'type',
+        target: 'Amphibious',
+        goal: 5,
+        reward: 75,
+        Icon: Turtle,
+    },
+];

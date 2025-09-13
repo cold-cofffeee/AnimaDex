@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0" />
+    <title>Animadex: AI Animal Identifier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-deep-forest: #0D1B2A;
+        --bg-slate-gray: #1B263B;
+        --bg-steel-gray: #415A77;
+        --accent-amber: #FFB703;
+        --accent-teal: #00A693;
+        --accent-ivory: #E0E1DD;
+        --text-primary: #E0E1DD;
+        --text-secondary: #778DA9;
+
+        --font-title: 'Poppins', sans-serif;
+        --font-body: 'Inter', sans-serif;
+      }
+      body {
+          background-color: var(--bg-deep-forest);
+          color: var(--text-primary);
+          overscroll-behavior: none; /* Prevents pull-to-refresh on mobile */
+          font-family: var(--font-body);
+      }
+      @keyframes slide-up-fade {
+        from {
+          opacity: 0;
+          transform: translateY(100%);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-slide-up-fade {
+        animation: slide-up-fade 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+      @keyframes glowing-border {
+        0% { box-shadow: 0 0 5px var(--accent-amber); }
+        50% { box-shadow: 0 0 20px var(--accent-amber), 0 0 5px var(--accent-amber) inset; }
+        100% { box-shadow: 0 0 5px var(--accent-amber); }
+      }
+
+      .animate-glowing-border {
+        animation: glowing-border 2s ease-in-out infinite;
+      }
+      
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.3s ease-out forwards;
+      }
+
+      .menu-bg-pattern {
+        background-color: var(--bg-deep-forest);
+        background-image: radial-gradient(circle at 1px 1px, rgba(255, 183, 3, 0.08) 1px, transparent 0);
+        background-size: 20px 20px;
+      }
+      
+      .header-bg-pattern {
+        background-color: rgba(13, 27, 42, 0.75); /* var(--bg-deep-forest) with opacity */
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background-image: radial-gradient(circle at 1px 1px, rgba(255, 183, 3, 0.05) 1px, transparent 0);
+        background-size: 25px 25px;
+        border-bottom: 1px solid rgba(65, 90, 119, 0.5); /* var(--bg-steel-gray) with opacity */
+      }
+
+      .rarity-tooltip {
+        position: absolute;
+        top: 100%; /* Position below the element */
+        left: 50%;
+        transform: translateX(-50%) translateY(8px); /* Move down */
+        background-color: var(--bg-deep-forest);
+        color: var(--text-primary);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+        border: 1px solid var(--accent-teal);
+        z-index: 30;
+      }
+      
+      .rarity-tooltip::after {
+        content: '';
+        position: absolute;
+        bottom: 100%; /* Arrow at the top of the tooltip */
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent var(--accent-teal) transparent; /* Arrow points down */
+      }
+
+      .group:hover .rarity-tooltip,
+      .group:focus-within .rarity-tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(12px); /* Move further down on hover */
+      }
+
+      /* Custom Scrollbar Styles */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--bg-slate-gray);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--bg-steel-gray);
+        border-radius: 10px;
+        border: 2px solid var(--bg-slate-gray);
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--accent-teal);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.543.0",
+    "firebase/app": "https://aistudiocdn.com/firebase@^12.2.1/app",
+    "firebase/auth": "https://aistudiocdn.com/firebase@^12.2.1/auth",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.2.1/",
+    "@netlify/functions": "https://aistudiocdn.com/@netlify/functions@^4.2.5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Animadex: AI Animal Identifier",
+  "description": "An application that acts like a Pokedex for real-world animals. Users can upload an image of an animal, and the app uses AI to identify it and provide key information such as its habitat, diet, conservation status, and fun facts.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
