@@ -61,7 +61,7 @@ Animadex is an AI-powered animal identification app that gamifies wildlife disco
 
 ## Contributing
 
-Contributions are welcome! This project is maintained by [@mahmudnibir](https://github.com/mahmudnibir) and [@hiranmoydas](https://github.com/hiranmoydas).
+Contributions are welcome! This project is maintained by [@mahmudnibir](https://github.com/mahmudnibir) and [@cold-cofffeee]([https://github.com/hiranmoydas](https://github.com/cold-cofffeee/)).
 
 1. Fork the repo and create your branch: `git checkout -b feature/your-feature`
 2. Commit your changes: `git commit -m 'Add some feature'`
@@ -74,4 +74,4 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 
-> Built with ❤️ by [@mahmudnibir](https://github.com/mahmudnibir) & [@hiranmoydas](https://github.com/hiranmoydas)
+> Built with ❤️ by [@mahmudnibir](https://github.com/mahmudnibir) & [@cold-cofffeee]([https://github.com/hiranmoydas](https://github.com/cold-cofffeee/))
